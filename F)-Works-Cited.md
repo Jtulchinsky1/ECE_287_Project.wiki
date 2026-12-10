@@ -13,6 +13,6 @@ For this project, we utilized starter code, course documents, and AI tools to he
 ### AI Assistance
 * **Google Gemini:** Used throughout the development process to debug, resolve display timing issues, merge modules, and format project documentation. AI was also used to help with complex logic problems, write helper modules, and generate pixel data arrays for the sprite ROM files (`mario_sprite_rom.v` and `goomba_sprite_rom.v`).
 
-### External Technical Resources
+### Other Resources
 * **UC Berkeley EECS — *Finite State Machines in Verilog*:** This was used to further understand how FSMs work.
   * Source: [UC Berkeley EECS Verilog FSM Guide](https://www-inst.eecs.berkeley.edu/~eecs151/sp20/files/verilog/verilog_fsm.pdf)
