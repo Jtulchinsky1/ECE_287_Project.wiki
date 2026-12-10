@@ -4,7 +4,7 @@ For this project, we utilized starter code, course documents, and AI tools to he
 
 ### Course Starter Code
 * **Dr. Jamieson:** Provided the foundational VGA driver modules used to initialize video output. These are the modules we were given:
-  * `VGA_DRIVER_TO_FRAME_BUF.v`: The original top level module. This we changed significantly and it is still our top level module.
+  * **`VGA_DRIVER_TO_FRAME_BUF.v`: The original top level module. This we changed significantly and it is still our top level module.
   * **`vga_frame_driver.v`:** Manages the double-buffered frame memory. It also handles read/write synchronization with the VGA display.
   * **`vga_driver.v`:** Generates horizontal/vertical sync pulses (`hsync`, `vsync`), and active pixel coordinates (`xPixel`, `yPixel`).
   * **`vga_frame.v`:** Defines the on chip RAM blocks used to store frame buffer.
