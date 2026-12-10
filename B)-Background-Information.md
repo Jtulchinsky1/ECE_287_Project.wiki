@@ -8,7 +8,7 @@ The project is deployed on a De1-SOC development board. This board has an **Alte
 ---
 
 #### Board Specifications
-* **FPGA Chipset:** Altera Cyclone V SoC (5CSEMA5F31C6) with M10K memory blocks.
+* **FPGA Chip:** Altera Cyclone V SoC (5CSEMA5F31C6) with M10K memory blocks.
 * **System Clock:** An on-board **50 MHz** oscillator (`CLOCK_50`) provides the main timing for synchronous digital logic.
 * **Video Output:** A VGA port that is capable of outputting **640×480 resolution at 60 Hz**.
 * **On Board Buttons:** Four pushbuttons (`KEY[3:0]`) that are **active-low** and ten switches (`SW[9:0]`).
