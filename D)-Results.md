@@ -1,7 +1,8 @@
 Add images of running
 [reset switch](https://drive.google.com/file/d/1JGkEmpiskAq4aZSJ5Mg-c6FDbvBVYYim/view?usp=sharing)
 [collision test](https://drive.google.com/file/d/1JGkEmpiskAq4aZSJ5Mg-c6FDbvBVYYim/view?usp=sharing)
-[falling in a pit](https://drive.google.com/file/d/1q7hdea3NobMbNgLyuZgmTCDTU1mPAAWd/view?usp=sharing)(https://drive.google.com/file/d/1g0Rp6TDQYbc0c9w8reYZ356IsQJTvtTZ/view?usp=sharing)
+[falling in a pit](https://drive.google.com/file/d/1q7hdea3NobMbNgLyuZgmTCDTU1mPAAWd/view?usp=sharing)
+[falling in pit pt2](https://drive.google.com/file/d/1g0Rp6TDQYbc0c9w8reYZ356IsQJTvtTZ/view?usp=sharing)
 [flagpole win](https://drive.google.com/file/d/1gtjGLWzPqA9-xxU7Ru0xpsungORvT6lW/view?usp=sharing)
 [screen change](https://drive.google.com/file/d/1wQ-SIVEobLD6aZmut4SZWoAhQysY4Q20/view?usp=sharing)
 [death to goomba](https://drive.google.com/file/d/1GfEwMwkWPzxxt_uxSOJkklcyQ282A4C2/view?usp=sharing)
