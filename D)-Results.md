@@ -1,3 +1,4 @@
+
 # D) Results
 
 ## Summary
@@ -32,7 +33,7 @@ These are the compile results for our final version in Quartus Prime Lite 23.1st
 * [Push Button Movement](https://drive.google.com/file/d/1bpmr5nplrQIX4JR1wUDxJ3FFW0gApTxs/view?usp=sharing)
 
 ## Problems We Ran Into
-* **Display Orientation & Color Artifacts:** We had initial issues with the screen displaying in both the correct color and the correct orientation. We figured out that this was caused by how the `(vx, vy)` coordinate system was addressed—trying to generate both in X-coordinate-first and Y-coordinate-first order caused the screen to appear rotated 90 degrees (drawing the ground vertically on the right side) while skipping every other line. We encountered the same issue again when merging our files.
+* **Display Orientation & Color Artifacts:** We had initial issues with the screen displaying in both the correct color and the correct orientation. We figured out that this was caused by how the `(vx, vy)` coordinate system was addressed—trying to generate both in X-coordinate-first and Y-coordinate-first order caused the screen to appear rotated 90 degrees (drawing the ground vertically on the right side) while skipping every other line. We encountered the same issue again when merging our files. [display problem](https://github.com/user-attachments/assets/9554a9fc-1bbd-4ff2-b234-279367652c5c)
 * **Gravity & Jump Conflict:** We had issues implementing gravity because it conflicted with the upward jump velocity and cut Mario's jump height in half, leaving him unable to jump over or onto obstacles. We temporarily adjusted/removed this conflict to allow for proper collision testing.
 * **Block Phasing & `dynamic_floor`:** When adding collision, Mario initially phased through blocks from both sides because the floor was defined as a static object, which kept Mario stuck in the `FALL` state without proper platform support. Changing this to `dynamic_floor` allowed Mario to stand on top of blocks and prevented him from passing through them from underneath.
 * **Ceiling Clipping & `head_bonk`:** A side effect of adding `dynamic_floor` was that Mario would continue rising through his natural jump arc even after hitting his head on the bottom of a block. To fix this, we added `head_bonk`, which instantly transitions Mario into the `FALL` state whenever his head touches the underside of a box.
