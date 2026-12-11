@@ -6,22 +6,22 @@ The project is structured into modular Verilog files separating display timing, 
 | Module / File | Responsibility |
 | :--- | :--- |
 | **`vga_driver_to_frame_buf.v`** | **Top-level module.** Instantiates all submodules, computes collision physics, manages scene progression, layers sprites over the background, and writes pixel data into frame memory. |
-| **`vga_frame_driver.v`** | Manages double-buffered frame memory (`vga_memory0` and `vga_memory1`) and synchronizes buffer swaps with VGA frame boundaries[cite: 4]. |
-| **`vga_driver.v`** | Divides the `50 MHz` board clock down to `25 MHz` and generates standard `640×480 @ 60 Hz` VGA sync pulses (`hsync`, `vsync`) and pixel coordinates[cite: 2]. |
-| **`vga_frame.v`** | Quartus IP megafunction (`altsyncram`) defining the on-chip 24-bit color RAM blocks for the frame buffers[cite: 3]. |
+| **`vga_frame_driver.v`** | Manages double-buffered frame memory (`vga_memory0` and `vga_memory1`) and synchronizes buffer swaps with VGA frame boundaries. |
+| **`vga_driver.v`** | Divides the `50 MHz` board clock down to `25 MHz` and generates standard `640×480 @ 60 Hz` VGA sync pulses (`hsync`, `vsync`) and pixel coordinates. |
+| **`vga_frame.v`** | Quartus IP megafunction (`altsyncram`) defining the on-chip 24-bit color RAM blocks for the frame buffers. |
 | **`movement_fsm.v`** | A 10-state finite state machine controlling Mario's horizontal movement, jumping, gravity, and collision responses. |
 | **`enemy_movement_fsm.v`** | A 3-state finite state machine governing Goomba patrol boundaries, direction reversals, and stride animation. |
 | **`scenes.v`** | Defines 8 distinct level segments mapped by virtual coordinates `(vx, vy)` and `scene_idx` to render World 1-1 terrain and obstacles. |
 | **`mario_sprite_rom.v` & `goomba_sprite_rom.v`** | Combinational lookup tables (ROMs) storing 16×16 sprite pixel maps encoded with 4-bit color indices. |
-| **`debounce.v`** | Uses an FSM to filter out mechanical switch bounce from physical hardware inputs[cite: 1]. |
+| **`debounce.v`** | Uses an FSM to filter out mechanical switch bounce from physical hardware inputs. |
 
 ---
 
 ### VGA Graphics & Double-Buffering Pipeline
-Because the Cyclone V's on-chip M10K memory cannot store a full `640×480` 24-bit frame buffer, the rendering pipeline operates at a **4× downscaled virtual resolution of `160×120`**—meaning each virtual game pixel maps to a **4×4 block** of physical screen pixels[cite: 4].
+Because the Cyclone V's on-chip M10K memory cannot store a full `640×480` 24-bit frame buffer, the rendering pipeline operates at a **4× downscaled virtual resolution of `160×120`**—meaning each virtual game pixel maps to a **4×4 block** of physical screen pixels.
 
-* **Clock Division & Timing:** `vga_driver.v` divides the DE1-SoC's `50 MHz` system clock into a `25 MHz` pixel clock to drive the `640×480` display at `60 Hz`[cite: 2].
-* **Tearing-Free Double Buffering:** `vga_frame_driver.v` alternates between two independent RAM blocks (`vga_memory0` and `vga_memory1`)[cite: 4]. Every time `frame_done` asserts at the end of a frame, the buffers swap roles: while the VGA controller reads from the active display buffer, the game logic writes the next frame into the off-screen buffer, eliminating screen tearing[cite: 4].
+* **Clock Division & Timing:** `vga_driver.v` divides the DE1-SoC's `50 MHz` system clock into a `25 MHz` pixel clock to drive the `640×480` display at `60 Hz`.
+* **Tearing-Free Double Buffering:** `vga_frame_driver.v` alternates between two independent RAM blocks (`vga_memory0` and `vga_memory1`)[cite: 4]. Every time `frame_done` asserts at the end of a frame, the buffers swap roles: while the VGA controller reads from the active display buffer, the game logic writes the next frame into the off-screen buffer, eliminating screen tearing.
 * **Blanking-Interval Memory Writes:** The top-level module (`vga_driver_to_frame_buf.v`) uses a 3-state write controller (`WR_SETUP`, `WR_PULSE`, `WR_HOLD`) that asserts `write_pixel` exclusively during the vertical blanking interval (`active_pixels == 0`). This prevents memory write collisions while pixels are being actively scanned out to the monitor.
 * **Hardware Reset (`SW[9]`):** Flipping `SW[9]` high resets the game state and `background.v` coordinates back to the initial World 1-1 spawn point.
 
