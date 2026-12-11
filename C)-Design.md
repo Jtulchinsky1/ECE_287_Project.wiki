@@ -25,9 +25,6 @@ Because the Cyclone V's on-chip M10K memory cannot store a full `640×480` 24-bi
 * **Blanking-Interval Memory Writes:** The top-level module (`vga_driver_to_frame_buf.v`) uses a 3-state write controller (`WR_SETUP`, `WR_PULSE`, `WR_HOLD`) that asserts `write_pixel` exclusively during the vertical blanking interval (`active_pixels == 0`). This prevents memory write collisions while pixels are being actively scanned out to the monitor.
 * **Hardware Reset (`SW[9]`):** Flipping `SW[9]` high resets the game state and `background.v` coordinates back to the initial World 1-1 spawn point.
 
-> **[Insert System Block Diagram / VGA Pipeline Diagram Here]**
-> *(Recommended visual: A high-level block diagram showing `CLOCK_50`, `KEY[2:0]`, and `SW[9]` feeding into `vga_driver_to_frame_buf.v`, branching to the FSMs, `scenes.v`, and Sprite ROMs, and outputting through the double-buffered `vga_frame_driver` to the VGA port.)*
-
 ---
 
 ### Finite State Machines & Game Physics
@@ -44,9 +41,6 @@ Mario's movement is governed by a **10-state FSM** driven by the active-low push
 
 #### Flagpole & Win Sequence
 * Touching the end-of-level flagpole locks out player input, aligns Mario to the pole (sliding him up to the top if needed before sliding down), displays a **"YOU WIN!"** banner on screen, and resets the game back to Scene 1.
-
-> **[Insert Movement FSM State Diagram Here]**
-> *(Recommended visual: A state transition diagram illustrating the 10 states in `movement_fsm.v` and the inputs/flags—`KEY[2:0]`, `head_bonk`, and ground contact—that trigger transitions.)*
 
 ---
 
@@ -66,6 +60,3 @@ Mario's movement is governed by a **10-state FSM** driven by the active-low push
   1. **Mario** (Highest Priority)
   2. **Goomba**
   3. **Level Background & Terrain** (Lowest Priority)
-
-> **[Insert Gameplay Screenshot / Hardware Setup Photo Here]**
-> *(Recommended visual: A photo of the DE1-SoC board connected to the VGA monitor displaying Mario, a Goomba, and warp pipes in World 1-1.)*
