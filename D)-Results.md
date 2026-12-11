@@ -17,8 +17,6 @@ Our final version contains World 1-1 and features full collision detection, the 
 * [Stomping Goomba](https://drive.google.com/file/d/1tzwV4-HJ8TplywttRJ5X5ZFBiuUTe64a/view?usp=sharing)
 * [Push Button Movement](https://drive.google.com/file/d/1bpmr5nplrQIX4JR1wUDxJ3FFW0gApTxs/view?usp=sharing)
 
-# E) Conclusion
-
 ## Problems We Ran Into
 * **Display Orientation & Color Artifacts:** We had initial issues with the screen displaying in both the correct color and the correct orientation. We figured out that this was caused by how the `(vx, vy)` coordinate system was addressed—trying to generate both in X-coordinate-first and Y-coordinate-first order caused the screen to appear rotated 90 degrees (drawing the ground vertically on the right side) while skipping every other line. We encountered the same issue again when merging our files.
 * **Gravity & Jump Conflict:** We had issues implementing gravity because it conflicted with the upward jump velocity and cut Mario's jump height in half, leaving him unable to jump over or onto obstacles. We temporarily adjusted/removed this conflict to allow for proper collision testing.
