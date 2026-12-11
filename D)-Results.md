@@ -15,10 +15,10 @@ These are the compile results for our final version in Quartus Prime Lite 23.1st
 | Block memory bits | 2,359,296 / 4,065,280 | 58% |
 | DSP blocks | 0 / 87 | 0% |
 
-* **Memory:** All of the block memory goes to the starter code's frame buffers (`the_vga_draw_frame`, `vga_memory0`, and `vga_memory1` in `vga_frame_driver.v`): three memories of 32,768 × 24 bits ($3 \times 32,768 \times 24 = 2,359,296$ bits, an exact match). The game itself doesn't use any block RAM—all eight World 1-1 scenes (`scenes.v`) and both 16×16 sprite lookup tables (`mario_sprite_rom.v` and `goomba_sprite_rom.v`) are built purely from combinational logic.
-* **Logic (ALMs):** Only 5% of the chip's ALMs are used. Most of this combinational logic goes toward the `(vx, vy)` coordinate range checks across `scene1` through `scene8` in `scenes.v`, the `is_solid`, `dynamic_floor`, and `head_bonk` collision checks in `vga_driver_to_frame_buf.v`, and the sprite ROM color multiplexers.
-* **Registers:** Only 293 flip-flops are needed to hold the entire game state across frames—storing Mario's and the Goomba's `(x, y)` coordinates, velocity, and FSM states (`movement_fsm.v` and `enemy_movement_fsm.v`), the current `scene_idx`, the flagpole win state, the 160×120 `(vx, vy)` write counters, and the switch debouncers (`debounce.v`).
-* **DSP blocks:** Zero DSP blocks are required because the frame buffer address multiplications (`vx * 120 + vy`) use constant multiplication (`× 120 = (vx << 7) - (vx << 3)`), which Quartus synthesizes cleanly using shifts and adders in regular ALMs rather than dedicated DSP multipliers[cite: 1].
+* **Memory:** All of the memory goes into the top-level module and the other frame buffer files.
+* **Logic (ALMs):** Only 5% are used, which allows for all of the checks we use like `scenes`, `dynamic_floor`, and `head_bonk`, along with the sprite modules.
+* **Registers:** 293 flip-flops are used to store the coordinates of both the player and enemy, the current states they are in, the ID of the current scene, the flagpole checks, and the debouncers for the switches.
+* **DSP blocks:** None are used.
 
 ## Demos of Every Feature
 * [Reset Switch](https://drive.google.com/file/d/1JGkEmpiskAq4aZSJ5Mg-c6FDbvBVYYim/view?usp=sharing)
