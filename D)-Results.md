@@ -43,3 +43,4 @@ These are the compile results for our final version in Quartus Prime Lite 23.1st
 * **Different Enemy Types:** Adding additional enemies such as Koopas and Hammer Bros.
 * **Powerups:** Implementing interactive item blocks with Super Mushrooms, Fire Flowers, and Ice Flowers.
 * **More Levels:** Expanding beyond World 1-1 to build the rest of World 1.
+* **UI Improvements:** Adding a dedicated start screen, score, and a clock.
