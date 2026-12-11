@@ -21,7 +21,7 @@ The project is structured into modular Verilog files separating display timing, 
 Because the Cyclone V's on-chip M10K memory cannot store a full `640×480` 24-bit frame buffer, the rendering pipeline operates at a **4× downscaled virtual resolution of `160×120`**—meaning each virtual game pixel maps to a **4×4 block** of physical screen pixels.
 
 * **Clock Division & Timing:** `vga_driver.v` divides the DE1-SoC's `50 MHz` system clock into a `25 MHz` pixel clock to drive the `640×480` display at `60 Hz`.
-* **Tearing-Free Double Buffering:** `vga_frame_driver.v` alternates between two independent RAM blocks (`vga_memory0` and `vga_memory1`)[cite: 4]. Every time `frame_done` asserts at the end of a frame, the buffers swap roles: while the VGA controller reads from the active display buffer, the game logic writes the next frame into the off-screen buffer, eliminating screen tearing.
+* **Tearing-Free Double Buffering:** `vga_frame_driver.v` alternates between two independent RAM blocks (`vga_memory0` and `vga_memory1`). Every time `frame_done` asserts at the end of a frame, the buffers swap roles: while the VGA controller reads from the active display buffer, the game logic writes the next frame into the off-screen buffer, eliminating screen tearing.
 * **Blanking-Interval Memory Writes:** The top-level module (`vga_driver_to_frame_buf.v`) uses a 3-state write controller (`WR_SETUP`, `WR_PULSE`, `WR_HOLD`) that asserts `write_pixel` exclusively during the vertical blanking interval (`active_pixels == 0`). This prevents memory write collisions while pixels are being actively scanned out to the monitor.
 * **Hardware Reset (`SW[9]`):** Flipping `SW[9]` high resets the game state and `background.v` coordinates back to the initial World 1-1 spawn point.
 
